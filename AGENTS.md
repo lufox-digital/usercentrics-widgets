@@ -99,7 +99,7 @@ bun run watch           # Dev mode with rollup watch (console.* preserved)
 - **Dependabot security updates**: Enabled (no `dependabot.yml` config file -- uses GitHub default)
 - **Secret scanning + push protection**: Enabled
 - **npm publishing**: OIDC Trusted Publishing, registered on npmjs.com against the repository and the caller filename `npm-publish.yml`. Renaming that file breaks publishing until the publisher entry is updated; the publisher must never name the reusable `node-release.yml`, since npm validates the run's entry-point workflow. The npm trusted-publisher entry cannot be edited after creation — it has to be deleted and recreated. No npm token is forwarded to the publish workflow; the unused repository secret `NPM_TOKEN` is pending deletion
-- **Workflow permissions**: `permissions: {}` at the top of `ci.yml` and `npm-publish.yml`, scoped per job. `auto-merge-deps.yml` is the exception: it sets `contents: write` and `pull-requests: write` at workflow level on a `pull_request_target` trigger
+- **Workflow permissions**: `permissions: {}` at the top of `ci.yml`, `npm-publish.yml` and `auto-merge-deps.yml`, scoped per job
 
 ### Script URL sanitization
 
