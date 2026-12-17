@@ -5,6 +5,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 
+## [Unreleased]
+
+### Removed
+- **Breaking.** `dist/ucw.legacy.js`, the bundle for Internet Explorer 11, is no longer built or published. Pages that include it have to switch to `ucw.js`, which takes the same configuration and markup. See [ADR 0008](docs/adr/0008-drop-the-ie11-bundle.md)
+
+
 ## [2.1.0] - 2026-09-17
 
 ### Added

@@ -40,8 +40,7 @@
     "@rollup/plugin-terser": "^1.0.0",
     "clean-css": "^5.3.3",
     "eslint": "^10.15.0",
-    "rollup": "^4.63.3",
-    "rollup-plugin-polyfill": "^4.2.0"
+    "rollup": "^4.63.3"
   },
   "bugs": {
     "url": "https://github.com/lufox-digital/usercentrics-widgets/issues"
