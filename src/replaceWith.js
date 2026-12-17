@@ -2,7 +2,6 @@
 
 // From https://www.npmjs.com/package/child-replace-with-polyfill
 function ReplaceWithPolyfill() {
-  "use-strict"; // For safari, and IE > 10
   var parent = this.parentNode,
     i = arguments.length,
     currentNode;

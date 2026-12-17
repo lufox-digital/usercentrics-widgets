@@ -14,7 +14,6 @@ class WidgetFactory {
     try {
       const url = new UrlParser(el.getAttribute('data-uc-src'));
       const host = url.host;
-      const nodeType = el.tagName.toLowerCase(); // eslint-disable-line  no-unused-vars
 
       if (/\.youtube(-nocookie)?\./.test(host)) {
         return new Youtube(el);
