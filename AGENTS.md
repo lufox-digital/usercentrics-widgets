@@ -5,7 +5,7 @@
 - **npm package**: `@netresearch/usercentrics-widgets` (public, MIT license)
 - Lightweight CMP (Consent Management Platform) widget placeholders compatible with Usercentrics v2 and v3
 - Replaces `<iframe>` and `<script>` elements with consent placeholders until the user grants consent via Usercentrics
-- Built with Rollup, outputs IIFE bundles for modern and legacy (IE11) browsers
+- Built with Rollup, outputs one IIFE bundle; Internet Explorer 11 is not supported ([ADR 8](docs/adr/0008-drop-the-ie11-bundle.md))
 - Zero runtime dependencies
 
 ## Architecture
@@ -17,9 +17,8 @@ src/
     WidgetFactory.js       # Creates widget instances (Youtube or generic Iframe) based on URL host
     WidgetStore.js         # Singleton store managing widgets per Usercentrics service ID; links CMP consent events
     UcBridge.js            # Abstraction over Usercentrics v2 (UC_UI) and v3 (__ucCmp) APIs
-    UrlParser.js           # Lightweight URL parser (no URL constructor, works in IE11)
+    UrlParser.js           # Lightweight URL parser (no URL constructor)
     HtmlCollectionHelper.js # HTMLCollection-to-array helper
-  replaceWith.js           # ChildNode.replaceWith polyfill (legacy bundle only)
   widgets/
     Base.js                # Base widget: render placeholder, handle activation, i18n text, config resolution
     Iframe.js              # Generic iframe widget (extends Base)
@@ -30,8 +29,7 @@ style/
   ucw.css                  # Widget CSS (minified to dist/ucw.min.css)
   _usercentrics_widgets.scss # SCSS source, independent of dist/ucw.min.css
 dist/                      # BUILD OUTPUT — gitignored, produced by `bun run build`
-  ucw.js                   # Modern bundle (targets: defaults, not IE11)
-  ucw.legacy.js            # Legacy bundle (targets: IE11)
+  ucw.js                   # Bundle (targets: defaults, not IE11)
   ucw.min.css              # Minified CSS
   ucw.config.js            # Example config
 ```
@@ -65,13 +63,13 @@ Optional `window.UCW_WIDGET_CONFIG` object with i18n support for `textHtml`, `te
 - `ucw:activated` -- on the restored element, bubbles, `detail: { ucId }`, fired after `src` is assigned
 - `ucw:activation-failed` -- on `document`, bubbles, `detail: { ucId, reason }`, fired when the placeholder left the DOM before consent arrived
 
-Neither is covered by a test; `console.*` is stripped from both bundles, so the event is the only production-observable signal for the failure case.
+Neither is covered by a test; `console.*` is stripped from the bundle, so the event is the only production-observable signal for the failure case.
 
 ## Development
 
 ```bash
 bun install             # Install dependencies
-bun run build           # Build both bundles + minified CSS
+bun run build           # Build the bundle + minified CSS
 bun run lint            # Lint with ESLint
 bun run lint:fix        # Auto-fix lint issues
 bun run watch           # Dev mode with rollup watch (console.* preserved)

@@ -1,11 +1,10 @@
 import babel from '@rollup/plugin-babel';
 import strip from '@rollup/plugin-strip';
-import polyfill from 'rollup-plugin-polyfill';
 import terser from '@rollup/plugin-terser';
 import { copyFile, mkdir } from 'node:fs/promises';
 
-// Copies the example config into dist/ once, after the first bundle is
-// written; this replaces rollup-plugin-copy with the same mapping.
+// Copies the example config into dist/ once, after the bundle is written;
+// this replaces rollup-plugin-copy with the same mapping.
 const copyConfigExample = () => {
   let copied = false;
 
@@ -23,7 +22,6 @@ const copyConfigExample = () => {
 };
 
 export default commandLineArgs => [
-  // modern browsers
   {
     input: 'src/main.js',
     output: {
@@ -49,37 +47,6 @@ export default commandLineArgs => [
       }),
       terser(),
       copyConfigExample()
-    ]
-  },
-  // old browsers
-  {
-    input: 'src/main.js',
-    output: {
-      file: 'dist/ucw.legacy.js',
-      format: 'iife'
-    },
-    external: ['./replaceWith.js'],
-    plugins: [
-      !commandLineArgs.configDebug
-        ? strip({
-          functions: ['console.*']
-        })
-        : undefined,
-      polyfill(['./replaceWith.js']),
-      babel({
-        exclude: 'node_modules/**',
-        presets: [
-          [
-            '@babel/env',
-            {
-              targets: {
-                ie: '11'
-              }
-            }
-          ]
-        ]
-      }),
-      terser()
     ]
   }
 ];

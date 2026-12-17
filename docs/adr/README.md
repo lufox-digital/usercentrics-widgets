@@ -17,3 +17,4 @@ its file and gains a "Superseded by" line, so the reasoning stays readable.
 | [0005](0005-detached-placeholder-is-reported-not-recovered.md) | A detached placeholder is reported, not recovered | Accepted |
 | [0006](0006-no-test-runner.md) | No test runner | Accepted |
 | [0007](0007-consent-write-must-complete-before-activation.md) | The consent write must complete before activation | Accepted |
+| [0008](0008-drop-the-ie11-bundle.md) | Drop the Internet Explorer 11 bundle | Accepted |

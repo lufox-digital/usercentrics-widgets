@@ -41,7 +41,7 @@ Usercentrics v3 Browser API.
          <link type="text/css" rel="stylesheet" href="ucw.min.css"/>
        </head>
        ```
-    2. `ucw.js` (or if you need IE11 support `ucw.legacy.js`) at the end of your `<body>`
+    2. `ucw.js` at the end of your `<body>`
        ```html
          <script src="ucw.js"></script>
        </body>
@@ -142,7 +142,7 @@ You can centrally control the behavior and texts of the widgets using an optiona
 
 How to include:
 
-- Include `ucw.js` (or `ucw.legacy.js`) with an additional `data-config` attribute pointing to your configuration file.
+- Include `ucw.js` with an additional `data-config` attribute pointing to your configuration file.
 
 Example:
 
