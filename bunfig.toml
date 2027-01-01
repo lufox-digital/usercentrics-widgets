@@ -1,0 +1,6 @@
+[install]
+# Resolve only versions published at least three days (259200 seconds) ago. This
+# holds for each new resolve, such as Renovate's weekly refresh of bun.lock.
+# "bun install --frozen-lockfile" installs what bun.lock pins and is not held back.
+# For a security fix younger than three days: bun install --minimum-release-age=0
+minimumReleaseAge = 259200
